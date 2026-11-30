@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport settings for responsive mobile, tablet, and desktop viewing -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myntra — Fashion That Fits Your Vibe (Basic Flexbox UI)</title>
+  <style>
+    /* Reset box-sizing so padding and borders stay inside element widths */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f9f8fc;
+      color: #282c3f;
+      line-height: 1.5;
+    }
+
+    /* Top Navigation Bar using Flexbox */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background-color: #ffffff;
+      padding: 14px 24px;
+      border-bottom: 1px solid #eaeaec;
+      position: sticky;
+      top: 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* Myntra pink/coral accent badge */
+    .brand-badge {
+      background-color: #ff3f6c;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 20px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #282c3f;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 6px 4px;
+    }
+
+    .nav-links a:hover {
+      color: #ff3f6c;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #f5f5f6;
+      border: 1px solid #eaeaec;
+      border-radius: 6px;
+      padding: 6px 12px;
+      min-width: 220px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: #282c3f;
+      outline: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-actions a {
+      text-decoration: none;
+      color: #282c3f;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 6px 8px;
+    }
+
+    .nav-actions a:hover {
+      color: #ff3f6c;
+    }
+
+    /* Soft Pastel Hero Section using Flexbox column layout */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #ffe8ef 0%, #f3e8ff 100%);
+      padding: 56px 20px;
+      gap: 14px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      color: #1f2233;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #535766;
+      max-width: 540px;
+    }
+
+    .shop-btn {
+      margin-top: 6px;
+      background-color: #ff3f6c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .shop-btn:hover {
+      background-color: #e6335d;
+    }
+
+    /* Trending Styles Section */
+    .section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #1f2233;
+    }
+
+    /* Required Flexbox Row for Cards */
+    .cards-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Individual White Product Card using Flex Column */
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #ffffff;
+      border: 1px solid #ececf2;
+      border-radius: 10px;
+      padding: 16px;
+      flex: 1 1 280px;
+      gap: 12px;
+    }
+
+    /* Pastel Emoji Visual Box centered with Flexbox */
+    .emoji-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 140px;
+      border-radius: 8px;
+      font-size: 52px;
+    }
+
+    .pastel-pink {
+      background-color: #ffeef3;
+    }
+
+    .pastel-mint {
+      background-color: #e8fbf5;
+    }
+
+    .pastel-peach {
+      background-color: #fff2e6;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #282c3f;
+    }
+
+    .card-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #ff3f6c;
+    }
+
+    .add-btn {
+      background-color: #ff3f6c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .add-btn:hover {
+      background-color: #e6335d;
+    }
+
+    /* Simple status message bar instead of alert() */
+    .status-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 12px 16px;
+      background-color: #fff0f4;
+      border: 1px solid #ffb8cb;
+      border-radius: 6px;
+      color: #9e1b3c;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Clean Dark Flexbox Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background-color: #1f2233;
+      color: #e2e4ec;
+      padding: 20px 24px;
+      margin-top: 32px;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: #e2e4ec;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #ff3f6c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Clean White Top Flexbox Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#top" class="brand-badge">Myntra</a>
+      <nav class="nav-links" aria-label="Primary Categories">
+        <a href="#trending">Men</a>
+        <a href="#trending">Women</a>
+        <a href="#trending">Kids</a>
+        <a href="#trending">Beauty</a>
+      </nav>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search for products, brands and more"
+        aria-label="Search for products, brands and more"
+      />
+    </div>
+
+    <div class="nav-actions">
+      <a href="#trending">Profile</a>
+      <a href="#trending">Wishlist</a>
+      <a href="#trending" id="bagCounter">Bag (0)</a>
+    </div>
+  </header>
+
+  <!-- 2. Soft Pastel Hero Section using Flexbox -->
+  <section class="hero" id="top">
+    <h1>Fashion That Fits Your Vibe</h1>
+    <p>Fresh everyday essentials, street-ready kicks, and effortless bags delivered straight to your door.</p>
+    <button type="button" class="shop-btn" id="shopNowBtn">Shop Now</button>
+  </section>
+
+  <!-- 3. Trending Styles Section with Flexbox Row -->
+  <main class="section" id="trending">
+    <h2 class="section-title">Trending Styles</h2>
+
+    <div class="cards-row">
+      <!-- Card 1: Casual Cotton Tee -->
+      <article class="card">
+        <div class="emoji-box pastel-pink" aria-hidden="true">👕</div>
+        <h3 class="card-title">Casual Cotton Tee</h3>
+        <p class="card-price">₹599</p>
+        <button type="button" class="add-btn" data-item="Casual Cotton Tee" data-price="599">
+          Add to Bag
+        </button>
+      </article>
+
+      <!-- Card 2: Everyday Sneakers -->
+      <article class="card">
+        <div class="emoji-box pastel-mint" aria-hidden="true">👟</div>
+        <h3 class="card-title">Everyday Sneakers</h3>
+        <p class="card-price">₹1,899</p>
+        <button type="button" class="add-btn" data-item="Everyday Sneakers" data-price="1,899">
+          Add to Bag
+        </button>
+      </article>
+
+      <!-- Card 3: Crossbody Sling Bag -->
+      <article class="card">
+        <div class="emoji-box pastel-peach" aria-hidden="true">👜</div>
+        <h3 class="card-title">Crossbody Sling Bag</h3>
+        <p class="card-price">₹899</p>
+        <button type="button" class="add-btn" data-item="Crossbody Sling Bag" data-price="899">
+          Add to Bag
+        </button>
+      </article>
+    </div>
+
+    <!-- Non-blocking status message box -->
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- 4. Clean Dark Flexbox Footer -->
+  <footer class="footer">
+    <p>© 2026 Myntra Style Demo. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#top">About</a>
+      <a href="#top">Contact</a>
+      <a href="#top">Returns</a>
+    </div>
+  </footer>
+
+  <script>
+    // Track items added to the bag in a beginner-friendly way
+    let bagCount = 0;
+    const bagCounter = document.getElementById("bagCounter");
+    const statusBanner = document.getElementById("statusBanner");
+    const addButtons = document.querySelectorAll(".add-btn");
+    const shopNowBtn = document.getElementById("shopNowBtn");
+
+    function showStatus(message) {
+      statusBanner.textContent = message;
+      statusBanner.style.display = "block";
+    }
+
+    addButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const itemName = button.getAttribute("data-item");
+        const itemPrice = button.getAttribute("data-price");
+        bagCount += 1;
+        bagCounter.textContent = `Bag (${bagCount})`;
+        showStatus(`Added "${itemName}" (₹${itemPrice}) to your bag.`);
+      });
+    });
+
+    shopNowBtn.addEventListener("click", () => {
+      const trendingSection = document.getElementById("trending");
+      trendingSection.scrollIntoView({ behavior: "smooth" });
+      showStatus("Showing Trending Styles curated for you.");
+    });
+  </script>
+</body>
+</html>
